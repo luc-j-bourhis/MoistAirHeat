@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\sisetup{per-mode=symbol}
+
+\title{Sensible and latent heat of \SI{1}{\cubic\metre} of saturated moist air\\at \SI{20}{\celsius} and \SI{1}{atm}}
+\author{}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Problem and conventions}
+
+We consider saturated moist air (relative humidity $\varphi = \SI{100}{\percent}$) at dry-bulb
+temperature $t = \SI{20}{\celsius}$ ($T = \SI{293.15}{\kelvin}$) and total pressure
+$P = \SI{1}{atm}$ (\SI{101325}{\pascal}). We compute, per cubic metre of mixture,
+\begin{itemize}
+  \item the sensible heat of the water vapour, $Q_{s,v}$;
+  \item the sensible heat of the dry air, $Q_{s,a}$;
+  \item the latent heat of the water vapour, $Q_L$.
+\end{itemize}
+
+\paragraph{Conventions.} We follow the usual psychrometric (ASHRAE) convention:
+\begin{itemize}
+  \item the reference temperature for sensible heat is $t_\mathrm{ref} = \SI{0}{\celsius}$;
+  \item the specific heat capacities are held constant at their values at \SI{20}{\celsius};
+  \item the latent heat is the enthalpy of vaporisation of water at \SI{0}{\celsius},
+        evaluated at the triple point (\SI{0.01}{\celsius}).
+\end{itemize}
+With these conventions, the three quantities add up to the per-volume form of the classical
+moist-air enthalpy $h = c_{p,a}\,t + W\,(L_0 + c_{p,v}\,t)$, expressed per kilogram of dry air.
+
+\section{Equations}
+
+\subsection*{Symbols}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+$P$, $T$, $t$ & total pressure, absolute temperature, Celsius temperature \\
+$p_\mathrm{sv}(T)$ & saturation vapour pressure of pure water \\
+$M_a$, $M_v$ & molar masses of dry air and water \\
+$R$ & molar gas constant \\
+$\rho_a$, $\rho_v$ & mass of dry air and of water vapour per unit volume \\
+$W = \rho_v/\rho_a$ & humidity ratio (mass of vapour per mass of dry air) \\
+$c_{p,a}$, $c_{p,v}$ & isobaric specific heats of dry air and of water vapour \\
+$L_0$ & latent heat of vaporisation of water at \SI{0}{\celsius} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Composition (rough approximation)}
+
+We treat dry air and water vapour as ideal gases and neglect the enhancement factor, i.e.\ we
+assume that the partial pressure of water vapour in saturated air equals the saturation pressure
+of pure water, $p_v = p_\mathrm{sv}(T)$. Dalton's law and the ideal-gas law then give the partial
+densities directly:
+\begin{align}
+  \rho_v &= \frac{p_\mathrm{sv}\,M_v}{R\,T}, \label{eq:rhov}\\
+  \rho_a &= \frac{(P - p_\mathrm{sv})\,M_a}{R\,T}. \label{eq:rhoa}
+\end{align}
+
+\paragraph{Precision loss.} The two approximations behind
+Eqs.~\eqref{eq:rhov}--\eqref{eq:rhoa} are:
+\begin{itemize}
+  \item \emph{Enhancement factor} $f \approx 1$. In moist air, the vapour pressure at saturation is
+        $f\,p_\mathrm{sv}$ with $f = 1.004$ at \SI{20}{\celsius} and \SI{1}{atm}~\cite{cipm2007}.
+        Neglecting it underestimates $\rho_v$, and hence $Q_{s,v}$ and $Q_L$, by about
+        \SI{0.4}{\percent}.
+  \item \emph{Compressibility factor} $Z \approx 1$. For moist air at these conditions
+        $Z = 0.9996$~\cite{cipm2007}, an effect of about \SI{0.04}{\percent} on the densities.
+\end{itemize}
+Overall the results below are accurate to about \SI{0.5}{\percent}. They are therefore given to
+three significant figures.
+
+\subsection*{Heats per unit volume}
+
+With $\Delta T = t - t_\mathrm{ref}$:
+\begin{align}
+  Q_{s,v} &= \rho_v\, c_{p,v}\, \Delta T, \label{eq:Qsv}\\
+  Q_{s,a} &= \rho_a\, c_{p,a}\, \Delta T, \label{eq:Qsa}\\
+  Q_L     &= \rho_v\, L_0, \qquad L_0 = h_g(T_\mathrm{tp}) - h_f(T_\mathrm{tp}), \label{eq:QL}
+\end{align}
+where $h_g$ and $h_f$ are the specific enthalpies of saturated vapour and liquid at the
+triple-point temperature $T_\mathrm{tp} = \SI{273.16}{\kelvin}$.
+
+\section{Thermodynamic inputs}
+
+Inputs are rounded to four significant figures, one more than the final precision.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Value & Source \\
+\midrule
+$R$ & \SI{8.314}{\joule\per\mole\per\kelvin} & CODATA 2018~\cite{codata} \\
+$M_a$ & \SI{28.97}{\gram\per\mole} & CIPM-2007~\cite{cipm2007} \\
+$M_v$ & \SI{18.02}{\gram\per\mole} & CIPM-2007~\cite{cipm2007} \\
+$p_\mathrm{sv}(\SI{20}{\celsius})$ & \SI{2339}{\pascal} & IAPWS-95~\cite{iapws95}, NIST WebBook~\cite{nist} \\
+$c_{p,v}$ (saturated vapour, \SI{20}{\celsius}) & \SI{1906}{\joule\per\kilogram\per\kelvin} & IAPWS-95~\cite{iapws95}, NIST WebBook~\cite{nist} \\
+$h_g(T_\mathrm{tp})$ & \SI{2501}{\kilo\joule\per\kilogram} & IAPWS-95~\cite{iapws95}, NIST WebBook~\cite{nist} \\
+$h_f(T_\mathrm{tp})$ & $\approx 0$ (\SI{0.0006}{\kilo\joule\per\kilogram}) & IAPWS-95~\cite{iapws95}, NIST WebBook~\cite{nist} \\
+$c_{p,a}$ (\SI{20}{\celsius}, \SI{1}{atm}) & \SI{1006}{\joule\per\kilogram\per\kelvin} & Lemmon et al.~\cite{lemmon2000} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Water properties are taken from the saturation tables of the NIST Chemistry WebBook, which
+implements the IAPWS-95 formulation. The dry-air heat capacity comes from the reference equation
+of state of Lemmon et al. All inputs were cross-checked against the open-source CoolProp
+library~\cite{coolprop}, which implements the same reference equations.
+
+\section{Numerical evaluation}
+
+All quantities are substituted in SI units (pressures in pascals, temperatures in kelvins or degrees Celsius as required by each formula).
+
+\paragraph{Composition.} Intermediate values carry one extra significant figure. With $R\,T = 8.314 \times 293.15 = \SI{2437.2}{\joule\per\mole}$:
+\begin{align*}
+  \rho_v &= \frac{2339 \times 0.01802}{2437.2} = \SI{0.017294}{\kilogram\per\cubic\metre},\\
+  \rho_a &= \frac{(101325 - 2339) \times 0.02897}{2437.2} = \SI{1.1766}{\kilogram\per\cubic\metre},\\
+  W &= \frac{0.017294}{1.1766} = 0.014698 .
+\end{align*}
+
+\paragraph{Latent heat.}
+$L_0 = 2501 - 0 = \SI{2501}{\kilo\joule\per\kilogram}$.
+
+\paragraph{Heats per cubic metre.} With $\Delta T = \SI{20}{\kelvin}$:
+\begin{align*}
+  Q_{s,v} &= 0.017294 \times 1906 \times 20 = \SI{659}{\joule\per\cubic\metre}
+           = \SI{0.659}{\kilo\joule\per\cubic\metre},\\
+  Q_{s,a} &= 1.1766 \times 1006 \times 20 = \SI{23.7e3}{\joule\per\cubic\metre}
+           = \SI{23.7}{\kilo\joule\per\cubic\metre},\\
+  Q_L     &= 0.017294 \times 2501 = \SI{43.3}{\kilo\joule\per\cubic\metre}.
+\end{align*}
+
+\section{Results}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity (per \si{\cubic\metre} of saturated moist air) & Value \\
+\midrule
+Sensible heat of the water vapour, $Q_{s,v}$ & \SI{0.659}{\kilo\joule\per\cubic\metre} \\
+Sensible heat of the dry air, $Q_{s,a}$ & \SI{23.7}{\kilo\joule\per\cubic\metre} \\
+Latent heat of the water vapour, $Q_L$ & \SI{43.3}{\kilo\joule\per\cubic\metre} \\
+\midrule
+Total & \SI{67.6}{\kilo\joule\per\cubic\metre} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+About two thirds of the enthalpy of saturated air at \SI{20}{\celsius} (relative to dry air and
+liquid water at \SI{0}{\celsius}) is latent heat. The sensible heat carried by the vapour itself is
+only about \SI{1}{\percent} of the total. A full calculation that keeps the enhancement factor and the compressibility
+factor (CIPM-2007~\cite{cipm2007}) gives \SI{0.662}{}, \SI{23.7}{} and \SI{43.4}{\kilo\joule\per\cubic\metre}
+(total \SI{67.8}{\kilo\joule\per\cubic\metre}), consistent with the precision stated above.
+
+\paragraph{Remark.} The saturated-vapour value $c_{p,v} = \SI{1.906}{\kilo\joule\per\kilogram\per\kelvin}$
+is slightly higher than the ideal-gas value ($\approx\SI{1.86}{\kilo\joule\per\kilogram\per\kelvin}$)
+used in the simplified ASHRAE enthalpy correlation. Using either value changes the total by less
+than \SI{0.1}{\percent}.
+
+\begin{thebibliography}{9}
+
+\bibitem{cipm2007}
+A.~Picard, R.~S.~Davis, M.~Gl\"aser, K.~Fujii,
+``Revised formula for the density of moist air (CIPM-2007)'',
+\emph{Metrologia} \textbf{45}, 149--155 (2008).
+\url{https://doi.org/10.1088/0026-1394/45/2/004}
+
+\bibitem{iapws95}
+W.~Wagner, A.~Pru\ss,
+``The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for
+General and Scientific Use'',
+\emph{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{31}, 387--535 (2002).
+\url{https://doi.org/10.1063/1.1461829}.
+See also IAPWS R6-95(2018), \url{http://www.iapws.org/relguide/IAPWS95-2018.pdf}
+
+\bibitem{nist}
+E.~W.~Lemmon, I.~H.~Bell, M.~L.~Huber, M.~O.~McLinden,
+``Thermophysical Properties of Fluid Systems'', in
+\emph{NIST Chemistry WebBook}, NIST Standard Reference Database 69,
+\url{https://webbook.nist.gov/chemistry/fluid/} (water, saturation properties,
+\SI{0.01}{\celsius} and \SI{20}{\celsius}).
+
+\bibitem{lemmon2000}
+E.~W.~Lemmon, R.~T.~Jacobsen, S.~G.~Penoncello, D.~G.~Friend,
+``Thermodynamic Properties of Air and Mixtures of Nitrogen, Argon, and Oxygen From 60 to 2000 K
+at Pressures to 2000 MPa'',
+\emph{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{29}, 331--385 (2000).
+\url{https://doi.org/10.1063/1.1285884}
+
+\bibitem{codata}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018'',
+\emph{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://physics.nist.gov/cgi-bin/cuu/Value?r}
+
+\bibitem{coolprop}
+I.~H.~Bell, J.~Wronski, S.~Quoilin, V.~Lemort,
+``Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source
+Thermophysical Property Library CoolProp'',
+\emph{Ind.\ Eng.\ Chem.\ Res.} \textbf{53}, 2498--2508 (2014).
+\url{https://doi.org/10.1021/ie4033999}
+
+\end{thebibliography}
+
+\end{document}
